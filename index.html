@@ -1,1 +1,112 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SM PROPERTY DEAL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#172b40}
+header{background:#10283f;color:white;padding:20px}
+header h2{color:#e8bd65;margin:0}
+header p{margin:7px 0;font-size:12px}
+.hero{background:#173d5b;color:white;text-align:center;padding:55px 18px}
+.hero h1{font-size:32px}
+.hero p{color:#d5e1eb}
+.search{display:flex;max-width:550px;margin:25px auto;gap:8px}
+input,select{padding:14px;border:1px solid #ddd;border-radius:6px;min-width:0}
+.search input{flex:1}
+button{padding:14px 20px;background:#e8bd65;border:0;border-radius:6px;font-weight:bold}
+section{padding:30px 18px;max-width:1100px;margin:auto}
+.categories,.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.category,.card{background:white;padding:18px;border-radius:10px;border:1px solid #e5e8ec}
+.category{text-align:center;font-weight:bold}
+.card h3{margin:12px 0}
+.card p{font-size:14px;color:#667}
+.price{color:#147451;font-weight:bold}
+.contact{text-align:center;background:#e9eff4;padding:35px 15px}
+.contact a{display:inline-block;background:#147b53;color:white;padding:14px 22px;border-radius:7px;text-decoration:none}
+footer{background:#10283f;color:white;text-align:center;padding:25px;font-size:13px}
+@media(max-width:550px){
+.categories{grid-template-columns:repeat(2,1fr)}
+.cards{grid-template-columns:1fr}
+.search{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+<h2>SM PROPERTY DEAL</h2>
+<p>YOUR PROPERTY. YOUR OPPORTUNITY.</p>
+</header>
+
+<div class="hero">
+<h1>Find Your Dream Property</h1>
+<p>BUY • SELL • RENT • INVEST</p>
+<p>LAND • VILLAS • APARTMENTS • JD/JV</p>
+<div class="search">
+<input id="search" placeholder="Search Bangalore, villa, plot...">
+<button onclick="searchProperties()">SEARCH</button>
+</div>
+</div>
+
+<section>
+<h2>Explore Properties</h2>
+<div class="categories">
+<div class="category">🏢 Apartments</div>
+<div class="category">🏡 Villas</div>
+<div class="category">📍 Plots</div>
+<div class="category">🌳 Lands</div>
+<div class="category">🤝 JD Deals</div>
+<div class="category">🏗️ JV Deals</div>
+</div>
+</section>
+
+<section id="listings">
+<h2>Property Marketplace</h2>
+<div class="cards">
+<div class="card">
+<h3>🏡 Residential Properties</h3>
+<p>Discover homes and villas in Bangalore.</p>
+<span class="price">Contact for details</span>
+</div>
+<div class="card">
+<h3>📍 Plots & Lands</h3>
+<p>Explore residential and investment land.</p>
+<span class="price">Contact for details</span>
+</div>
+<div class="card">
+<h3>🤝 JD / JV Opportunities</h3>
+<p>Connect with landowners and developers.</p>
+<span class="price">Contact for details</span>
+</div>
+</div>
+</section>
+
+<div class="contact">
+<h2>List Your Property With Us</h2>
+<p>Owners, buyers and property partners are welcome.</p>
+<a href="https://wa.me/918249079392">POST YOUR PROPERTY</a>
+</div>
+
+<footer>
+<h2>SM PROPERTY DEAL</h2>
+<p>BUY • SELL • RENT • INVEST</p>
+<p>LAND • VILLAS • APARTMENTS • JD/JV</p>
+<p>BANGALORE • ALL KARNATAKA</p>
+<p>WhatsApp: 8249079392 | 9986310520</p>
+</footer>
+
+<script>
+function searchProperties(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+document.getElementById('listings').scrollIntoView();
+}
+</script>
+</body>
+</html>
+
